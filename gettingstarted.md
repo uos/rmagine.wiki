@@ -4,17 +4,17 @@
 
 # Getting Started
 
-[Overview](gettingstarted/Rmagine)
+[Overview](Rmagine)
 
-[Installation](gettingstarted/Installation)
+[Installation](Installation)
 
-[Integration](gettingstarted/Integration)
+[Integration](Integration)
 
-[Sensors](gettingstarted/Sensors)
+[Sensors](Sensors)
 
-[Simulation](gettingstarted/Simulation)
+[Simulation](Simulation)
 
-[Problem Modelling](gettingstarted/ProblemModelling)
+[Problem Modelling](ProblemModelling)
 
 ---
 > | [Home](home) | [Library >>](library)
