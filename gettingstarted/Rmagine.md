@@ -1,4 +1,4 @@
-> | [Getting Started](gettingstarted) | [Installation >>](gettingstarted/Installation)
+> | [Home](Home) | [Installation >>](Installation)
 
 ---
 
@@ -18,4 +18,4 @@ Mainly designed for robotic applications:
 
 ---
 
-> | [Getting Started](gettingstarted) | [Installation >>](gettingstarted/Installation)
+> | [Home](Home) | [Installation >>](Installation)

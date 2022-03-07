@@ -1,4 +1,4 @@
-> [<< Sensors](gettingstarted/Sensors) | [Getting Started](gettingstarted) | [Problem Modelling >>](gettingstarted/ProblemModelling)
+> [<< Sensors](Sensors) | [Home](Home) | [Problem Modelling >>](ProblemModelling)
 ---
 
 # Simulation
@@ -39,4 +39,4 @@ ResultT result = sim.simulate<ResultT>(poses);
 ```
 
 ---
-> [<< Sensors](gettingstarted/Sensors) | [Getting Started](gettingstarted) | [Problem Modelling >>](gettingstarted/ProblemModelling)
+> [<< Sensors](Sensors) | [Home](Home) | [Problem Modelling >>](ProblemModelling)

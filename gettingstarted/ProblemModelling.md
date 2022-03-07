@@ -1,4 +1,4 @@
-> [<< Simulation](gettingstarted/Simulation) | [Getting Started](gettingstarted) |
+> [<< Simulation](Simulation) | [Home](Home) |
 ---
 
 # Problem Modelling
@@ -208,4 +208,4 @@ int main(int argc, char** argv)
 ```
 
 ---
-> [<< Simulation](gettingstarted/Simulation) | [Getting Started](gettingstarted) |
+> [<< Simulation](Simulation) | [Home](Home) |

@@ -1,4 +1,4 @@
-> [<< Rmagine](gettingstarted/Rmagine) | [Getting Started](gettingstarted) | [Integration >>](gettingstarted/Integration)
+> [<< Rmagine](Rmagine) | [Home](Home) | [Integration >>](Integration)
 ---
 
 # Installation
@@ -88,4 +88,4 @@ user@pc:~/rmagine/build$ sudo make uninstall
 ```
 
 ---
-> [<< Rmagine](gettingstarted/Rmagine) | [Getting Started](gettingstarted) | [Integration >>](gettingstarted/Integration)
+> [<< Rmagine](Rmagine) | [Home](Home) | [Integration >>](Integration)

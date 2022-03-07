@@ -1,5 +1,5 @@
 
-> [<< Installation ](gettingstarted/Installation) | [Getting Started](gettingstarted) | [ Sensors >>](gettingstarted/Sensors)
+> [<< Installation ](Installation) | [Home](Home) | [ Sensors >>](Sensors)
 ---
 
 # Integration
@@ -45,4 +45,4 @@ target_link_libraries(my_rmagine_app
 ```
 
 ---
-> [<< Installation ](gettingstarted/Installation) | [Getting Started](gettingstarted) | [ Sensors >>](gettingstarted/Sensors)
+> [<< Installation ](Installation) | [Home](Home) | [ Sensors >>](Sensors)

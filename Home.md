@@ -1,8 +1,8 @@
-> | [Home](home) | [Library >>](library)
+# Rmagine 
 
----
+Library for fast sensor data simulation in large 3D environments.
 
-# Getting Started
+## Wiki
 
 [Overview](Rmagine)
 
@@ -15,7 +15,3 @@
 [Simulation](Simulation)
 
 [Problem Modelling](ProblemModelling)
-
----
-> | [Home](home) | [Library >>](library)
-

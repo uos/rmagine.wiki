@@ -1,4 +1,4 @@
-> [<< Integration ](gettingstarted/Integration) | [Getting Started](gettingstarted) | [ Simulation >>](gettingstarted/Simulation)
+> [<< Integration ](Integration) | [Home](Home) | [ Simulation >>](Simulation)
 ---
 
 # Supported Sensor Models
@@ -77,4 +77,4 @@ struct OnDnModel
 };
 ```
 ---
-> [<< Integration ](gettingstarted/Integration) | [Getting Started](gettingstarted) | [ Simulation >>](gettingstarted/Simulation)
+> [<< Integration ](Integration) | [Home](Home) | [ Simulation >>](Simulation)
