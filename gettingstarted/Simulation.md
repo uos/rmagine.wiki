@@ -3,7 +3,7 @@
 
 # Simulation
 
-![simulation_attributes](../dat/img/simulation_attributes.png)
+![simulation_attributes](dat/img/simulation_attributes.png)
 
 ## Attributes
 
