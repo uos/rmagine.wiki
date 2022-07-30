@@ -18,7 +18,7 @@ Some Links to look up:
 
 
 
-## Collda (DAE) exports
+## Collada (DAE) exports
 
 Some strange errors happened while exporting blender's scene to collada format. I did the following in Blender (3.2.1):
 
@@ -96,3 +96,21 @@ Every other transformation is adjusted such that every total transformation are 
 **Not yet fixed**:
 Importing this exported file into Blender results in a different scene.
 It seems the Blender Collada Importer ignores the top level axis-switch matrix somehow?
+FBX export and import is correct using the axis switch by choice.
+
+## Filmbox (FBX) exports
+
+Same problems as in DAE section. Set axis to:
+
+```
+Scale: 0.01
+Forward: Y Forward
+Up: Z Up
+```
+
+Then everything is exported as modelled. Imports into Blender again are working as well.
+Luckilly, the global scene transform is set to identity here.
+Maybe that is why the Import is working again: ignoring the scene transform is not important if its an identity transform.
+
+TODO: check if Gazebo importer ignores the scene transform
+
