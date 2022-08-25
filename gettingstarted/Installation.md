@@ -46,6 +46,7 @@ The Headers require a specific GPU driver fitting CUDA version installed on you 
 |     7.2       |  456.71                |
 |     7.3       |  465.84                |
 |     7.4       |  495.89                | 
+|     7.5       |  495.89                |
 
 
 ## Install Rmagine
