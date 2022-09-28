@@ -13,6 +13,8 @@ The next instructions show how to initialize each model individually.
 
 ## Spherical
 
+Spherical model for LiDARs.
+
 ```c++
 struct SphericalModel
 {
@@ -25,11 +27,28 @@ struct SphericalModel
 Example:
 
 ```c++
+#include <rmagine/types/sensor_models.h>
+using namespace rmagine;
+
+...
+
 SphericalModel model;
-// TODO
+
+model.theta.min = -M_PI;
+model.theta.inc = 0.4 * M_PI / 180.0;
+model.theta.size = 900;
+
+model.phi.min = -15.0 * M_PI / 180.0;
+model.phi.inc = 2.0 * M_PI / 180.0;
+model.phi.size = 16;
+
+model.range.min = 0.0;
+model.range.max = 100.0;
 ```
 
 ## Pinhole
+
+Pinhole model for depth cameras.
 
 ```c++
 struct PinholeModel
@@ -44,7 +63,28 @@ struct PinholeModel
 };
 ```
 
+Example:
+
+```c++
+#include <rmagine/types/sensor_models.h>
+using namespace rmagine;
+
+...
+
+PinholeModel model;
+model.width = 200;
+model.height = 150;
+model.c[0] = 100.0;
+model.c[1] = 75.0;
+model.f[0] = 100.0;
+model.f[1] = 100.0;
+model.range.min = 0.0;
+model.range.max = 100.0;
+```
+
 ## O1Dn
+
+Fully customizable model with one origin and N directions.
 
 ```c++
 struct O1DnModel
@@ -61,7 +101,47 @@ struct O1DnModel
 };
 ```
 
+Example:
+
+```c++
+#include <rmagine/types/sensor_models.h>
+using namespace rmagine;
+
+...
+
+O1DnModel model;
+
+model.orig.x = 0.0;
+model.orig.y = 0.0;
+model.orig.z = 0.0;
+
+model.width = 200;
+model.height = 1;
+
+model.dirs.resize(model.width * model.height);
+
+float step_size = 0.05;
+
+for(int i=0; i<200; i++)
+{
+    float y = - static_cast<float>(i - 100) * step_size;
+    float x = cos(y) * 2.0 + 2.0;
+    float z = -1.0;
+
+    model.dirs[i].x = x;
+    model.dirs[i].y = y;
+    model.dirs[i].z = z;
+
+    model.dirs[i].normalize();
+}
+
+model.range.min = 0.0;
+model.range.max = 100.0;
+```
+
 ## OnDn
+
+Fully customizable model with N origins and N directions.
 
 ```c++
 struct OnDnModel
@@ -76,5 +156,69 @@ struct OnDnModel
     Memory<Vector> dirs; // N directions
 };
 ```
+
+Example:
+
+```c++
+#include <rmagine/types/sensor_models.h>
+using namespace rmagine;
+
+...
+
+OnDnModel model;
+
+model.width = 200;
+model.height = 1;
+
+model.dirs.resize(model.width * model.height);
+model.origs.resize(model.width * model.height);
+
+float step_size = 0.05;
+
+for(int i=0; i<200; i++)
+{
+    float percent = static_cast<float>(i) / static_cast<float>(200);
+    float step = - static_cast<float>(i - 100) * step_size;
+    float y = sin(step);
+    float x = cos(step);
+
+    model.origs[i].x = 0.0;
+    model.origs[i].y = y * percent;
+    model.origs[i].z = x * percent;
+
+    model.dirs[i].x = 1.0;
+    model.dirs[i].y = 0.0;
+    model.dirs[i].z = 0.0;
+}
+
+model.range.min = 0.0;
+model.range.max = 100.0;
+```
+
+
+## Predefined models
+
+Rmagine also provides some example models for testing. These are located in the `rmagine/types/sensors.h` Header-file and will be expanded in the future to include additional range sensors.
+
+```c++
+#include <rmagine/types/sensors.h>
+
+using namespace rmagine;
+
+...
+
+// Velodyne VLP-16 with different horizontal resoultions
+SphericalModel  velo_model_1 = vlp16_900();
+SphericalModel  velo_model_2 = vlp16_360();
+
+
+// another examples for testing:
+SphericalModel  ex_lidar    = example_spherical();
+PinholeModel    ex_pinhole  = example_pinhole();
+O1DnModel       ex_o1dn     = example_o1dn();
+OnDnModel       ex_ondn     = example_ondn();
+```
+
+
 ---
 > [<< Integration ](Integration) | [Home](Home) | [ Simulation >>](Simulation)
