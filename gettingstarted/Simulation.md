@@ -15,6 +15,7 @@
 | Normals   | float  |   3    | Normal (nx, ny, nz) of intersected face |
 | FaceIds   | uint32 |   1    | The id of the face that was intersected |
 | ObjectIds | uint32 |   1    | The id of the object that was intersected |
+| GeomIds   | uint32 |   1    | The id of the geometry that was intersected |
 
 
 ## Handle Results
@@ -33,9 +34,15 @@ Memory<Transform, RAM> Tbm(100);
 
 // TODO: fill poses
 
-using ResultT = Bundle<Hits<RAM>, Ranges<RAM> >;
+// add your desired attributes at intersection here
+using ResultT = Bundle<
+    Hits<RAM>, 
+    Ranges<RAM> 
+>;
+
 ResultT result = sim.simulate<ResultT>(poses);
 // result.hits, result.ranges contain the resulting attribute buffers
+std::cout << "printing the first ray's range: " << result.ranges[0] << std::endl; 
 ```
 
 ---
