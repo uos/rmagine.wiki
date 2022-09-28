@@ -46,8 +46,8 @@ sim.setModel(model);
 
 // 100 Transformations between base and map. e.g. the poses of the robot
 Memory<Transform, RAM> Tbm(100); 
-
 // TODO: fill poses
+
 
 // add your desired attributes at intersection here
 // - optimizes the code at compile time

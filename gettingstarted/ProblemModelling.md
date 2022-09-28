@@ -59,8 +59,14 @@ int main(int argc, char** argv)
         poses[i].setIdentity();
     }
 
+    // add your desired attributes at intersection here
+    using ResultT = Bundle<
+        Ranges<RAM> 
+    >;
+
     // Result: Simulate Ranges
-    Memory<float, RAM> ranges = sim->simulateRanges(poses);
+    ResultT res = sim->simulate<ResultT>(poses_);
+    // res.ranges holds a buffer to the ranges
 
     return 0;
 }
@@ -117,17 +123,20 @@ int main(int argc, char** argv)
         poses[i].setIdentity();
     }
 
-    Memory<Transform, VRAM_CUDA> poses_;
     // upload from CPU to GPU
-    poses_ = poses;
+    Memory<Transform, VRAM_CUDA> poses_ = poses;
+
+    // add your desired attributes at intersection here
+    using ResultT = Bundle<
+        Ranges<VRAM_CUDA> 
+    >;
 
     // Result: Simulate Ranges
-    Memory<float, VRAM_CUDA> ranges_ = sim->simulateRanges(poses_);
+    ResultT res = sim->simulate<ResultT>(poses_);
 
     // download from GPU to CPU
     // or use CUDA buffer for other computations
-    Memory<float, RAM> ranges;
-    ranges = ranges_;
+    Memory<float, RAM> ranges = res.ranges;
 
     return 0;
 }
@@ -168,9 +177,9 @@ int main(int argc, char** argv)
     dcam_sim_cpu.setMap(map_cpu);
 
 
-    // Define models
     SphericalModel lidar_model;
     PinholeModel dcam_model;
+    // TODO: Define models
     lidar_sim_gpu.setModel(lidar_model);
     dcam_sim_cpu.setModel(dcam_model);
 
@@ -185,23 +194,28 @@ int main(int argc, char** argv)
     Memory<Transform, RAM> poses(1000);
     // TODO: fill poses
     
-    Memory<Transform, VRAM_CUDA> poses_;
     // upload from CPU to GPU
-    poses_ = poses;
+    Memory<Transform, VRAM_CUDA> poses_ = poses;
+
 
     // Simulate Depth cameras ranges on CPU
-    Memory<float, RAM> dcam_ranges
-        = dcam_sim_cpu.simulateRanges(poses);
+    using ResultT_RAM = Bundle<
+        Ranges<RAM> 
+    >;
+    ResultT_RAM dcam_res
+        = dcam_sim_cpu.simulate<ResultT_RAM>(poses);
 
     // Simulate LiDaRs ranges on GPU
-    Memory<float, VRAM_CUDA> lidar_ranges_ 
-        = lidar_sim_gpu.simulateRanges(poses_);
+    using ResultT_VRAM = Bundle<
+        Ranges<VRAM_CUDA> 
+    >;
+    ResultT_VRAM lidar_res
+        = lidar_sim_gpu.simulate<ResultT_VRAM>(poses_);
 
     // Download lidar ranges
-    Memory<float, RAM> lidar_ranges;
-    lidar_ranges = lidar_ranges_;
+    Memory<float, RAM> lidar_ranges = lidar_res.ranges;
 
-    // Results are in dcam_ranges and lidar_ranges
+    // Results are in dcam_res.ranges and lidar_ranges
 
     return 0;
 }
