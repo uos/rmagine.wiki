@@ -14,6 +14,8 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; [Problem Modelling](gettingstarted/ProblemModelling)
 
+&nbsp;&nbsp;&nbsp;&nbsp; [Noise](gettingstarted/Noise)
+
 [Library](library)
 
 &nbsp;&nbsp;&nbsp;&nbsp; [Concepts](library/Concepts)
@@ -21,6 +23,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp; [Math](library/Math)
 
 &nbsp;&nbsp;&nbsp;&nbsp; [Memory](library/Memory)
+
+&nbsp;&nbsp;&nbsp;&nbsp; [Memory](library/Maps)
 
 &nbsp;&nbsp;&nbsp;&nbsp; [Simulation](library/Simulation)
 
