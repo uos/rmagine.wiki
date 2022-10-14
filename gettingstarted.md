@@ -18,6 +18,8 @@
 
 [Problem Modelling](gettingstarted/ProblemModelling)
 
+[Noise](gettingstarted/Noise)
+
 ---
 > | [Home](home) | [Library >>](library)
 
