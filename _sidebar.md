@@ -24,7 +24,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; [Memory](library/Memory)
 
-&nbsp;&nbsp;&nbsp;&nbsp; [Memory](library/Maps)
+&nbsp;&nbsp;&nbsp;&nbsp; [Maps](library/Maps)
 
 &nbsp;&nbsp;&nbsp;&nbsp; [Simulation](library/Simulation)
 
