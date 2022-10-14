@@ -10,6 +10,8 @@
 
 [Integration](gettingstarted/Integration)
 
+[Maps](gettingstarted/Maps)
+
 [Sensors](gettingstarted/Sensors)
 
 [Simulation](gettingstarted/Simulation)

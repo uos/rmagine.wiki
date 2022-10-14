@@ -1,12 +1,10 @@
 
-> [<< Installation ](gettingstarted/Installation) | [Getting Started](gettingstarted) | [ Sensors >>](gettingstarted/Sensors)
+> [<< Installation ](gettingstarted/Installation) | [Getting Started](gettingstarted) | [ Maps >>](gettingstarted/Maps)
 ---
 
 # Integration
 
 How to use and integrate Rmagine into your own project.
-
-
 
 ## In Code
 
@@ -45,4 +43,4 @@ target_link_libraries(my_rmagine_app
 ```
 
 ---
-> [<< Installation ](gettingstarted/Installation) | [Getting Started](gettingstarted) | [ Sensors >>](gettingstarted/Sensors)
+> [<< Installation ](gettingstarted/Installation) | [Getting Started](gettingstarted) | [ Maps >>](gettingstarted/Maps)

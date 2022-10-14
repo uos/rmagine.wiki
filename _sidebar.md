@@ -6,6 +6,8 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; [Integration](gettingstarted/Integration)
 
+&nbsp;&nbsp;&nbsp;&nbsp; [Maps](gettingstarted/Maps)
+
 &nbsp;&nbsp;&nbsp;&nbsp; [Sensors](gettingstarted/Sensors)
 
 &nbsp;&nbsp;&nbsp;&nbsp; [Simulation](gettingstarted/Simulation)
