@@ -200,5 +200,32 @@ int main(int argc, char** argv)
 }
 ```
 
+
+## Transformations
+In Rmagine, a Transformation is an operation that maps a source Euclidean space to a target Euclidean space, implemented as Isometry, since we only implemented the rotational and translational part (no scale). We decided to represent the rotational part as Quaternion to avoid Gimbal Locks that occur e.g. using a Euler Angles representation.
+
+In Rmagine, we use a Transformation-Type for a pose as well.
+A sensor pose entries correspond to a transformation that maps the space with the sensor as origin to the space where the pose is located:
+
+```cpp
+#include <rmagine/math/types.h>
+namespace rm = rmagine;
+
+int main(int argc, char** argv)
+{
+    // pose of the sensor in the map
+    rm::Vector s_t = {0.0, 1.0, 2.0};
+    rm::Quaternion s_R = = rm::Quaterion::Identity();
+
+    // has the same entries as the transform form sensor -> map
+    rm::Transfrom T_sensor_to_map;
+    T_sensor_to_map.R = s_R;
+    T_sensor_to_map.t = s_t;
+
+    return 0;
+}
+```
+
+
 ---
 > [<< Concepts ](library/Concepts) | [Library](library) | [Memory >>](library/Memory)
