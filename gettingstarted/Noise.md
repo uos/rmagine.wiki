@@ -16,6 +16,10 @@ Apply gaussian noise $N(\mu, \sigma)$ to simulated ranges.
 | `mean` | Mean $\mu$ of normal distributed noise |
 | `stddev` | standard deviation $\sigma$ of normal distributed noise |
 
+
+![rmagine_noise_gaussian](../dat/img/rmagine_noise_gaussian.png)
+
+
 Example CPU:
 
 ```cpp
@@ -74,6 +78,7 @@ Apply gaussian noise $N(\mu, \sigma_r)$ to simulated ranges. Here, the standard 
 | `stddev` | standard deviation $\sigma$ of normal distributed noise |
 | `range_exp` | range exponent $c$ to compute range based stddev: $ \sigma_r = \sigma \cdot r^{c} $ |
 
+![rmagine_noise_rel_gaussian](../dat/img/rmagine_noise_rel_gaussian.png)
 
 Example CPU:
 
@@ -136,6 +141,9 @@ Parameters:
 | `return_prob` | Probability of a ray hitting dust returns to sender depending on particle distance |
 
 
+![rmagine_noise_dust](../dat/img/rmagine_noise_dust.png)
+
+
 Example CPU:
 
 
@@ -183,6 +191,8 @@ NoiseCudaPtr noise = std::make_shared<UniformDustNoiseCuda>(
 noise->apply(ranges);
 // ranges now contains noise
 ```
+
+
 
 
 ---
