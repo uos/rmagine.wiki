@@ -153,11 +153,11 @@ int main(int argc, char** argv)
 
     // Chaining Rotations
     // -> Rotate a point 90 degrees around the z axis clockwise
-    rm::Quaterion q2 = q * q * q;
+    rm::Quaternion q2 = q * q * q;
     rm::Vector3 p2 = q2 * p;
 
     // invert
-    rm::Quaterion q2_inv = q2.inv();
+    rm::Quaternion q2_inv = q2.inv();
     // or if 'using namespace rmagine;' was set, ~operator can be used
     q2_inv = ~q2;
 
@@ -214,13 +214,44 @@ namespace rm = rmagine;
 int main(int argc, char** argv)
 {
     // pose of the sensor in the map
-    rm::Vector s_t = {0.0, 1.0, 2.0};
-    rm::Quaternion s_R = = rm::Quaterion::Identity();
+    rm::Vector3 s_t = {0.0, 1.0, 2.0};
+    rm::Quaternion s_R = rm::Quaternion::Identity();
 
     // has the same entries as the transform form sensor -> map
     rm::Transfrom T_sensor_to_map;
     T_sensor_to_map.R = s_R;
     T_sensor_to_map.t = s_t;
+
+    return 0;
+}
+```
+
+To express a Transformation that is not isometric, for example because it consists of a Scale part, use `rm::Matrix4x4` and the Linear Algebra Functions of `rmagine/math/linalg.h`instead:
+
+```cpp
+#include <rmagine/math/types.h>
+namespace rm = rmagine;
+using namespace rmagine;
+
+int main(int argc, char** argv)
+{
+    // pose of the sensor in the map
+    Transform T = {
+        rm::Quaternion::Identity(), // rotation
+        {0.0, 1.0, 2.0} // translation
+    };
+    rm::Vector3 s = {1.2, 1.2, 1.2}; // scale each dimension with 1.2
+
+
+    // pack to Matrix4x4
+    rm::Matrix4x4 M = rm::compose(T, s);
+
+    // Use M
+    rm::Vector3 p_map = M * p_sensor;
+    
+    // unpack inverse: operator~ works only because of 'using namespace rmagine;'
+    // - Alternative: Matrix4x4::inv() 
+    rm::decompose(~M, T, s);
 
     return 0;
 }
