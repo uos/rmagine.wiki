@@ -111,7 +111,7 @@ int main(int argc, char** argv)
 
     rm::Vector3 p = {1.0, 0.0, 0.0};
 
-    // rotation 90 degree around z-axis counterclock-wise
+    // rotation 90 degree around z-axis counter-clockwise
     e.roll = 0.0;
     e.pitch = 0.0;
     e.yaw = M_PI / 2.0;
@@ -123,7 +123,6 @@ int main(int argc, char** argv)
     rm::Vector3 p1 = e * p;
     rm::Vector3 p2 = M * p;
     rm::Vector3 p3 = q * p;
-
     // p1, p2 and p3 should all contain the values {0.0, 1.0, 0.0}
 
     // other conversions:
@@ -141,10 +140,26 @@ Math
 ```cpp
 #include <rmagine/math/types.h>
 namespace rm = rmagine;
+using namespace rmagine;
 
 int main(int argc, char** argv)
 {
-    
+    rm::EulerAngles e = {0.0, 0.0, M_PI/2.0};
+    rm::Quaternion q; q.set(e);
+    rm::Vector3 p = {1.0, 0.0, 0.0};
+
+    // Rotate a point 90 degrees around the z axis counter-clockwise
+    rm::Vector3 p1 = q * p;
+
+    // Chaining Rotations
+    // -> Rotate a point 90 degrees around the z axis clockwise
+    rm::Quaterion q2 = q * q * q;
+    rm::Vector3 p2 = q2 * p;
+
+    // invert
+    rm::Quaterion q2_inv = q2.inv();
+    // or if 'using namespace rmagine;' was set, ~operator can be used
+    q2_inv = ~q2;
 
     return 0;
 }
@@ -161,11 +176,25 @@ namespace rm = rmagine;
 
 int main(int argc, char** argv)
 {
-    rm::Matrix3x3    M_rm = rm::Matrix3x3::Identity();
-    // rmagine is has the same Column-Major storage order as the Eigen default
-    Eigen::Matrix3f& M_eig = *reinterpret_cast<Eigen::Matrix3f*>( &M );
+    // Rmagine -> Eigen
+    {
+        // generate rmagine type
+        rm::Matrix3x3    M_rm = rm::Matrix3x3::Identity();
 
-    
+        // rmagine's Matrix3x3 has the same Column-Major storage order as the Eigen default for Eigen::Matrix3f
+        Eigen::Matrix3f& M_eig = *reinterpret_cast<Eigen::Matrix3f*>(&M_rm);
+
+        // another way is to use Eigens functions for mapping raw buffers
+        Eigen::Map<Eigen::Matrix3f> M_eig2(&M_rm(0,0));
+
+        // changing an entry in M_rm should now change the same entry in M_eig and M_eig2 as well
+    }
+
+    // Eigen -> Rmagine
+    {
+        Eigen::Matrix3f M_eig = Eigen::Matrix3f::Identity();
+        rm::Matrix3x3& M_rm = *reinterpret_cast<rm::Matrix3x3*>(&M_eig);
+    }
 
     return 0;
 }
