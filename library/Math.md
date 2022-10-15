@@ -247,6 +247,7 @@ int main(int argc, char** argv)
     rm::Matrix4x4 M = rm::compose(T, s);
 
     // Use M
+    rm::Vector3 p_sensor = {2.0, 1.0, 0.0};
     rm::Vector3 p_map = M * p_sensor;
     
     // unpack inverse: operator~ works only because of 'using namespace rmagine;'
