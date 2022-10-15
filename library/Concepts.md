@@ -7,20 +7,22 @@ TODO
 
 # Structure
 
-- Math
-- Types
-- Util
-- Map
-- Simulation
+- Math - `rmagine/math`
+- Types - `rmagine/types`
+- Utilility - `rmagine/util`
+- Map - `rmagine/map`
+- Simulation - `rmagine/simulation`
+- Noise - `rmagine/noise`
 
 ## Math
 
 Math types and functions. Math types are completely CUDA compatible.
 See `rmagine/math/types.h` for all types.
+See [math](library/Math) section for more details.
 
 ## Types
 
-Fundamental types required for simulations. Depends on math types.
+Fundamental types required for simulations, e.g. [sensor models](gettingstarted/Sensors). Depends on math types.
 
 ## Util
 
@@ -63,11 +65,24 @@ int main(int argc, char* argv)
     demanding_function();
     el = sw();
     std::cout << "Demanding Function took " << el << " s" << std::endl;
-    
+
     return 0;
 }
 
 ```
+
+# Map
+
+All classes and functions that relate to map construction and map modifications.
+
+# Simulation
+
+All classes and functions that relate to the actual simulations
+
+# Noise
+All classes and functions that relate to postprocessed noising. 
+
+
 
 ---
 > | [Library](library) | [Math >>](library/Math)

@@ -4,7 +4,172 @@
 
 # Math
 
-TODO
+The following descriptions are made reading the Code located in `rmagine/math/types.h`. So it is recommended to open the file alongside.
+
+## Points and Translations
+
+A floating coordinate can represent different things such as a point, a vector or the translational part of a transformation.
+For all of them, we provide the same data structure: `Vector`.
+
+- `Vector2`: x,y all fp32
+- `Vector3`: x,y,z all fp32
+
+Aliases:
+- `Vector` = `Vector3`;
+- `Point` = `Vector3`;
+- `Vertex` = `Vector3`;
+
+We also implemented commonly used functions `Vector`. Example Usage:
+
+```cpp
+#include <rmagine/math/types.h>
+namespace rm = rmagine;
+
+// ...
+
+// initializations
+rm::Vector3 p1;
+p1.x = 0.0;
+p1.y = 1.0;
+p1.z = 2.0;
+rm::Vector3 p2 = {1.0, 2.0, 3.0};
+
+// functions
+float p1_length = p1.l2norm();
+
+// operators
+rm::Vector3 p3;
+p3 = p1 + p2;
+p3 = p1 - p2;
+p3 = p1 * 2.0;
+p3 = p1 / 2.0;
+
+// ...
+```
+
+
+## Rotations
+
+In Rmagine we provide three different representations of rotations: Euler Angles, a Rotation Matrix and a Quaternion.
+In general, we adhere to the ROS conventions, especially those that are listed in [REP-103](https://www.ros.org/reps/rep-0103.html).
+
+
+```cpp
+#include <rmagine/math/types.h>
+namespace rm = rmagine;
+
+int main(int argc, char** argv)
+{
+    // EulerAngles
+    rm::EulerAngles e1;
+    e1.roll = 0.0;
+    e1.pitch = 0.0;
+    e1.yaw = M_PI / 2.0;
+    rm::EulerAngles e2 = {0.0, 0.0, M_PI / 2.0};
+    rm::EulerAngles eI = rm::EulerAngles::Identity();
+    
+    // Quaternion
+    rm::Quaternion q1;
+    q1.x = 0.0;
+    q1.y = 0.0;
+    q1.z = 0.7071068;
+    q1.w = 0.7071068;
+    rm::Quaternion q2 = {0.0, 0.0, 0.7071068, 0.7071068};
+    rm::Quaternion qI = rm::Quaternion::Identity();
+
+    // Matrix3x3
+    // - Storage Order: Column-Major
+    // - Access via '()'-operator: Row-Major
+    // - Access via '[]'-operator: Column-Major
+    rm::Matrix3x3 M1;
+    M1(0,0) =  0.0; M1(0,1) = -1.0; M1(0,2) =  0.0;
+    M1(1,0) =  1.0; M1(1,1) =  0.0; M1(1,2) =  0.0;
+    M1(2,0) =  0.0; M1(2,1) =  0.0; M1(2,2) =  1.0;
+    rm::Matrix3x3 M2 = {{
+        {0.0, 1.0, 0.0},
+        {-1.0, 0.0, 0.0},
+        {0.0, 0.0, 1.0}
+    }};
+    rm::Matrix3x3 MI = rm::Matrix3x3::Identity();
+
+    return 0;
+}
+```
+
+Conversions
+
+```cpp
+#include <rmagine/math/types.h>
+namespace rm = rmagine;
+
+int main(int argc, char** argv)
+{
+    // initializations
+    rm::EulerAngles e;
+    rm::Matrix3x3 M;
+    rm::Quaterion q; 
+
+    rm::Vector3 p = {1.0, 0.0, 0.0};
+
+    // rotation 90 degree around z-axis counterclock-wise
+    e.roll = 0.0;
+    e.pitch = 0.0;
+    e.yaw = M_PI / 2.0;
+
+    // convert
+    M.set(e); // set M values that express the same rotation as e
+    q.set(e); // set q values that express the same rotation as e
+
+    rm::Vector3 p1 = e * p;
+    rm::Vector3 p2 = M * p;
+    rm::Vector3 p3 = q * p;
+
+    // p1, p2 and p3 should all contain the values {0.0, 1.0, 0.0}
+
+    // other conversions:
+    q.set(M);
+    M.set(q);
+    e.set(M);
+    e.set(q);
+
+    return 0;
+}
+```
+
+Math
+
+```cpp
+#include <rmagine/math/types.h>
+namespace rm = rmagine;
+
+int main(int argc, char** argv)
+{
+    
+
+    return 0;
+}
+```
+
+
+Eigen Compatibility
+
+
+```cpp
+#include <rmagine/math/types.h>
+#include <Eigen/Dense>
+namespace rm = rmagine;
+
+int main(int argc, char** argv)
+{
+    rm::Matrix3x3    M_rm = rm::Matrix3x3::Identity();
+    // rmagine is has the same Column-Major storage order as the Eigen default
+    Eigen::Matrix3f& M_eig = *reinterpret_cast<Eigen::Matrix3f*>( &M );
+
+    
+
+    return 0;
+}
+```
 
 ---
 > [<< Concepts ](library/Concepts) | [Library](library) | [Memory >>](library/Memory)
