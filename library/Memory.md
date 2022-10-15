@@ -206,8 +206,23 @@ rm::Memory<float, rm::RAM> vec3 = add(vec1_, vec2_);
 
 ## Slicing and MemoryViews
 
+TODO
+
+```cpp
+rm::Memory<float, RAM> mem(1000);
+// MemoryView to the elements [100: 200]
+auto slice = mem(100, 200);
+// this sets slice[0] and mem[100] to 10
+slice[0] = 10.0;
+```
 
 ## Cuda Isolated Library Creation
+
+TODO
+
+```cpp
+
+```
 
 ---
 > [<< Math ](library/Math) | [Library](library) | [Simulation >>](library/Simulation)
