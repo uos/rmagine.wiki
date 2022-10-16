@@ -192,7 +192,6 @@ rm::Memory<float, rm::VRAM_CUDA> add(
 Having these functions defined allows us to very flexible chain operations:
 
 ```cpp
-
 // Simple (as above):
 auto vec3 = add(vec1, vec2);
 auto vec3_ = add(vec1_, vec2_);
