@@ -222,7 +222,7 @@ rm::Memory<int, rm::RAM> mem(1000);
 rm::Memory<int, rm::VRAM_CUDA> mem_(1000);
 
 // copy [100:200] to [0:100]
-mem(0,100) = mem(100,200)
+mem(0, 100) = mem(100, 200)
 mem_(0, 100) = mem_(100, 200)
 
 // or even transfer memory slice-wise
