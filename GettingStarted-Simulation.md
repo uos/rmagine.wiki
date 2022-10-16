@@ -35,8 +35,6 @@ sim.setModel(velo_model);
 
 // simulate ranges
 // ...
-
-
 ```
 
 
