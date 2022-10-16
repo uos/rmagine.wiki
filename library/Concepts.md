@@ -3,9 +3,14 @@
 
 # Key Concepts
 
-TODO
+Perform computations flexible on selectable computing devices (CPU, GPU, ...).
+Provide mechanisms to minimize graphical overheads and unnecessary copies between devices.
+- Hold data at device of computation
+- Minimal graphical overhead (offscreen-rendering)
 
 # Structure
+
+Rmagine has the following top-level structure of directories:
 
 - Math - `rmagine/math`
 - Types - `rmagine/types`
@@ -16,7 +21,8 @@ TODO
 
 ## Math
 
-Math types and functions. Math types are completely CUDA compatible.
+Contains all math related types and functions. 
+All math datatypes are completely CUDA compatible.
 See `rmagine/math/types.h` for all types.
 See [math](library/Math) section for more details.
 
@@ -73,11 +79,12 @@ int main(int argc, char* argv)
 
 # Map
 
-All classes and functions that relate to map construction and map modifications.
+All classes and functions that relate to map construction and map modifications. See [Getting Started - Map](gettingstarted/map) for a introduction to map loading. Go to [Library - Map](library/map) for a more detailed descriptions of how to build Rmagine maps.
 
 # Simulation
 
-All classes and functions that relate to the actual simulations
+All classes and functions that relate to the actual simulations.
+
 
 # Noise
 All classes and functions that relate to postprocessed noising. 
