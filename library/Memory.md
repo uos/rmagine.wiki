@@ -1,4 +1,4 @@
-> [<< Math ](library/Math) | [Library](library) | [Simulation >>](library/Simulation)
+> [<< Math ](library/Math) | [Library](library) | [Maps >>](library/Maps)
 ---
 
 ## Memory
@@ -387,4 +387,4 @@ target_link_libraries(Main
 The Main.cpp and potential other code thus can be compiled with another compiler than the NVCC host compiler even though the CUDA code is executed internally.
 
 ---
-> [<< Math ](library/Math) | [Library](library) | [Simulation >>](library/Simulation)
+> [<< Math ](library/Math) | [Library](library) | [Maps >>](library/Maps)
