@@ -3,11 +3,8 @@
 
 # Key Concepts
 
-Perform computations flexible on selectable computing devices (CPU, GPU, ...).
-Provide mechanisms to minimize graphical overheads and unnecessary copies between devices.
-- Hold data at device of computation
-- Minimal graphical overhead (offscreen-rendering)
-
+Rmagine aims to perform computations flexible on selectable computing devices (CPU, GPU, ...).
+It also provides mechanisms to minimize graphical overheads and unnecessary copies between devices.
 # Structure
 
 Rmagine has the following top-level structure of directories:
