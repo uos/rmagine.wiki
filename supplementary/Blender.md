@@ -1,6 +1,6 @@
 # Work with Blender
 
-Blender is a powerful tool to create and modify existing maps for rmagine
+Blender is a powerful tool to create and modify existing maps for rmagine.
 
 Some Links to look up:
 - Webpage: https://www.blender.org/
@@ -21,7 +21,7 @@ Some Links to look up:
 ## Collada (DAE) exports (odyssey of wrong imports)
 
 ### UPDATE
-Blender plugin does everything right, Assimp writes the wrong transformation: See last sentence
+Blender plugin does everything right, Assimp writes the wrong transformation: See last sentence.
 
 
 ### Beginning
@@ -118,7 +118,6 @@ const aiScene* scene = io.ReadFile("file.dae", 0);
 
 With that, it is possible to default export Collada files with Blender, import them with rmagine and import them in Blender again, without any errors.
 
-
 ## Filmbox (FBX) exports
 
 Same problems as in DAE section. Set axis to:
@@ -134,7 +133,3 @@ Luckilly, the global scene transform is set to identity here.
 Maybe that is why the Import is working again: ignoring the scene transform is not important if its an identity transform.
 
 TODO: check if Gazebo importer ignores the scene transform
-
-
-
-
