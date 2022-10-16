@@ -1,19 +1,18 @@
 
-> [<< Installation ](Installation) | [Home](Home) | [ Sensors >>](Sensors)
+> [<< Installation ](Installation) | [Home](Home) | [ Maps >>](Maps)
 ---
 
 # Integration
 
 How to use and integrate Rmagine into your own project.
 
-
-
 ## In Code
 
 ```cpp
-
 #include <rmagine/map/EmbreeMap.hpp>
 #include <rmagine/simulation/SphereSimulatorEmbree.hpp>
+
+using namespace rmagine;
 
 int main(int argc, char** argv)
 {
@@ -45,4 +44,4 @@ target_link_libraries(my_rmagine_app
 ```
 
 ---
-> [<< Installation ](Installation) | [Home](Home) | [ Sensors >>](Sensors)
+> [<< Installation ](Installation) | [Home](Home) | [ Maps >>](Maps)

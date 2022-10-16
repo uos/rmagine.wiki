@@ -1,9 +1,9 @@
-> [<< Integration ](Integration) | [Home](Home) | [ Simulation >>](Simulation)
+> [<< Maps ](Maps) | [Home](Home) | [ Simulation >>](Simulation)
 ---
 
 # Supported Sensor Models
 
-Rmagine supports several mathematical models of commonly used depth sensors as Spherical, Pinhole or even fully customizable O1Dn and OnDn models.
+Rmagine supports several configurations of commonly used range sensors as Spherical, Pinhole or even fully customizable O1Dn and OnDn models.
 The following image shows how the results could look like using these different models.
 
 ![sensor_models_3d](dat/img/sensor_models_3d.png) 
@@ -30,7 +30,7 @@ Example:
 #include <rmagine/types/sensor_models.h>
 using namespace rmagine;
 
-...
+// ...
 
 SphericalModel model;
 
@@ -195,7 +195,6 @@ model.range.min = 0.0;
 model.range.max = 100.0;
 ```
 
-
 ## Predefined models
 
 Rmagine also provides some example models for testing. These are located in the `rmagine/types/sensors.h` Header-file and will be expanded in the future to include additional range sensors.
@@ -219,6 +218,5 @@ O1DnModel       ex_o1dn     = example_o1dn();
 OnDnModel       ex_ondn     = example_ondn();
 ```
 
-
 ---
-> [<< Integration ](Integration) | [Home](Home) | [ Simulation >>](Simulation)
+> [<< Maps ](Maps) | [Home](Home) | [ Simulation >>](Simulation)

@@ -1,4 +1,4 @@
-> [<< Simulation](Simulation) | [Home](Home) |
+> [<< Simulation](Simulation) | [Home](Home) | [Noise >>](Noise)
 ---
 
 # Problem Modelling
@@ -222,4 +222,4 @@ int main(int argc, char** argv)
 ```
 
 ---
-> [<< Simulation](Simulation) | [Home](Home) |
+> [<< Simulation](Simulation) | [Home](Home) | [Noise >>](Noise)
