@@ -17,4 +17,4 @@ This library called Rmagine allows a robot to simulate sensor data for arbitrary
 - [Noise](Noise)
 
 Library
-- [Maps](/library/Maps.md)
+- [Maps](./library/Maps)
