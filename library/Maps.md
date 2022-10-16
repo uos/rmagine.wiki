@@ -156,6 +156,40 @@ int main(int argc, char** argv)
 }
 ```
 
+### Custom Meshes
+
+```cpp
+rm::EmbreeMeshPtr create_custom_mesh()
+{
+    size_t Nvertices = 3;
+    size_t Nfaces = 1;
+    auto mesh = std::make_shared<rm::EmbreeMesh>(Nvertices, Nfaces);
+
+    // reference to data as MemoryView objects
+    rm::MemoryView<rm::Vertex, rm::RAM> vertices = mesh->vertices();
+    rm::MemoryView<rm::Face, rm::RAM>   faces    = mesh->faces();
+    
+    faces[0] = {0, 1, 2};
+    vertices[0] = {1.0, 0.0, 0.0};
+    vertices[1] = {0.0, 1.0, 0.0};
+    vertices[2] = {0.0, 0.0, 0.0};
+
+    return mesh;
+}
+
+int main(int argc, char** argv)
+{
+    auto scene = std::make_shared<rm::EmbreeScene>();
+    
+    auto my_mesh = create_custom_mesh();
+    my_mesh->commit();
+
+    scene->add(my_mesh);
+    scene->commit();
+    // do something with scene ...
+    return 0;
+}
+```
 
 ## Scene Graph OptiX
 
