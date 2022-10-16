@@ -1,4 +1,9 @@
+<<<<<<< HEAD
 ![rmagine_teaser_image](dat/img/sensor_models_3d.png)
+=======
+
+![rmagine_teaser_image](./dat/img/sensor_models_3d.png)
+>>>>>>> main
 
 # Rmagine 
 
