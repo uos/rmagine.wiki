@@ -7,14 +7,14 @@ This library called Rmagine allows a robot to simulate sensor data for arbitrary
 ## Wiki
 
 [Getting Started](gettingstarted)
-- [Overview](Rmagine)
-- [Installation](Installation)
-- [Integration](Integration)
-- [Maps](Maps)
-- [Sensors](Sensors)
-- [Simulation](Simulation)
-- [Problem Modelling](ProblemModelling)
-- [Noise](Noise)
+- [Overview](GS-Rmagine)
+- [Installation](GS-Installation)
+- [Integration](GS-Integration)
+- [Maps](GS-Maps)
+- [Sensors](GS-Sensors)
+- [Simulation](GS-Simulation)
+- [Problem Modelling](GS-ProblemModelling)
+- [Noise](GS-Noise)
 
 Library
-- [Maps](./library/Maps)
+- [Maps](LIB-Maps)
