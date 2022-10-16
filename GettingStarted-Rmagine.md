@@ -1,4 +1,4 @@
-> | [Home](Home) | [Installation >>](Installation)
+> | [Home](Home) | [Installation >>](GettingStarted-Installation)
 
 ---
 
@@ -27,4 +27,4 @@ In addition to the wiki, the following papers wrap up the library conceptually:
 
 ---
 
-> | [Home](Home) | [Installation >>](Installation)
+> | [Home](Home) | [Installation >>](GettingStarted-Installation)

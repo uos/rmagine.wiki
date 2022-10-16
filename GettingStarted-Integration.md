@@ -1,5 +1,5 @@
 
-> [<< Installation ](Installation) | [Home](Home) | [ Maps >>](Maps)
+> [<< Installation ](GettingStarted-Installation) | [Home](Home) | [ Maps >>](GettingStarted-Maps)
 ---
 
 # Integration
@@ -44,4 +44,4 @@ target_link_libraries(my_rmagine_app
 ```
 
 ---
-> [<< Installation ](Installation) | [Home](Home) | [ Maps >>](Maps)
+> [<< Installation ](GettingStarted-Installation) | [Home](Home) | [ Maps >>](GettingStarted-Maps)

@@ -1,4 +1,4 @@
-> [<< Problem Modelling](ProblemModelling) | [Home](Home) |
+> [<< Problem Modelling](GettingStarted-ProblemModelling) | [Home](Home) |
 ---
 
 
@@ -193,4 +193,4 @@ noise->apply(ranges);
 ```
 
 ---
-> [<< Problem Modelling](ProblemModelling) | [Home](Home) |
+> [<< Problem Modelling](GettingStarted-ProblemModelling) | [Home](Home) |

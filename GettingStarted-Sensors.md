@@ -1,4 +1,4 @@
-> [<< Maps ](Maps) | [Home](Home) | [ Simulation >>](Simulation)
+> [<< Maps ](GettingStarted-Maps) | [Home](Home) | [ Simulation >>](GettingStarted-Simulation)
 ---
 
 # Supported Sensor Models
@@ -219,4 +219,4 @@ OnDnModel       ex_ondn     = example_ondn();
 ```
 
 ---
-> [<< Maps ](Maps) | [Home](Home) | [ Simulation >>](Simulation)
+> [<< Maps ](GettingStarted-Maps) | [Home](Home) | [ Simulation >>](GettingStarted-Simulation)

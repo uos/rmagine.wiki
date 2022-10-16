@@ -1,4 +1,4 @@
-> [<< Sensors](Sensors) | [Home](Home) | [Problem Modelling >>](ProblemModelling)
+> [<< Sensors](GettingStarted-Sensors) | [Home](Home) | [Problem Modelling >>](GettingStarted-ProblemModelling)
 ---
 
 # Simulation
@@ -105,4 +105,4 @@ std::cout << "printing the first ray's range of the fifth scan: " << ranges5[0] 
 ```
 
 ---
-> [<< Sensors](Sensors) | [Home](Home) | [Problem Modelling >>](ProblemModelling)
+> [<< Sensors](GettingStarted-Sensors) | [Home](Home) | [Problem Modelling >>](GettingStarted-ProblemModelling)

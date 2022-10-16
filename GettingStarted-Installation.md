@@ -1,4 +1,4 @@
-> [<< Rmagine](GS-Rmagine) | [Home](Home) | [Integration >>](GS-Integration)
+> [<< Rmagine](GettingStarted-Rmagine) | [Home](Home) | [Integration >>](GettingStarted-Integration)
 ---
 
 # Installation

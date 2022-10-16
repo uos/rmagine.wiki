@@ -1,5 +1,5 @@
 
-> [<< Integration ](Integration) | [Home](Home) | [ Sensors >>](Sensors)
+> [<< Integration ](GettingStarted-Integration) | [Home](Home) | [ Sensors >>](GettingStarted-Sensors)
 ---
 
 # Maps
@@ -40,4 +40,4 @@ After loading, the map consists of a complete scene graph. It then usually passe
 The advanced [Map](library/Map)-section describes how to modify or create the internal maps from scratch.
 
 ---
-> [<< Integration ](Integration) | [Home](Home) | [ Sensors >>](Sensors)
+> [<< Integration ](GettingStarted-Integration) | [Home](Home) | [ Sensors >>](GettingStarted-Sensors)
