@@ -56,10 +56,7 @@ sim.setModel(velo_model);
 
 ## Handle Results
 
-
-
 ```c++
-
 // ...
 // Defined previously
 // - namespace rm = rmagine;

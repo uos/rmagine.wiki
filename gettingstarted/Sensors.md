@@ -30,7 +30,7 @@ Example:
 #include <rmagine/types/sensor_models.h>
 using namespace rmagine;
 
-...
+// ...
 
 SphericalModel model;
 

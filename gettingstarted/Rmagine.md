@@ -2,7 +2,7 @@
 
 ---
 
-# rmagine - Fast Range-Sensor simulation in 3D environments
+# Rmagine - Fast Range-Sensor simulation in 3D environments
 
 Library for fast sensor data simulation in large 3D environments.
 

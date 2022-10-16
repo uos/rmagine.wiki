@@ -10,6 +10,7 @@ Triangle Meshes can be stored in various file formats. Rmagine utilizes the [Ope
 
 ```c++
 #include <rmagine/map/EmbreeMap.hpp>
+using namespace rmagine;
 
 int main(int argc, char** argv)
 {
@@ -23,6 +24,7 @@ int main(int argc, char** argv)
 
 ```c++
 #include <rmagine/map/OptixMap.hpp>
+using namespace rmagine;
 
 int main(int argc, char** argv)
 {

@@ -192,8 +192,5 @@ noise->apply(ranges);
 // ranges now contains noise
 ```
 
-
-
-
 ---
 > [<< Problem Modelling ](gettingstarted/ProblemModelling) | [Getting Started](gettingstarted) |
