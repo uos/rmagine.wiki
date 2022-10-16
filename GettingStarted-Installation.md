@@ -89,4 +89,4 @@ user@pc:~/rmagine/build$ sudo make uninstall
 ```
 
 ---
-> [<< Rmagine](Rmagine) | [Home](Home) | [Integration >>](Integration)
+> [<< Rmagine](GettingStarted-Rmagine) | [Home](Home) | [Integration >>](GettingStarted-Integration)
