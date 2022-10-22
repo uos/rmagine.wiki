@@ -133,3 +133,43 @@ Luckilly, the global scene transform is set to identity here.
 Maybe that is why the Import is working again: ignoring the scene transform is not important if its an identity transform.
 
 TODO: check if Gazebo importer ignores the scene transform
+
+
+## Building a 3D map from 2D building plan
+
+Using Blender Version 3.3.1
+
+### Setting up a 2D Map as Reference image
+
+Make sure to be in Object Mode
+
+1. Click top right on the z-axis to make the view orthograhic top down
+2. In Scene press Shift+A to open the Add Panel. Then select your Image and Load it into scene. The Image should now be located on your xy-plane
+3. Scale the Image to a size where you think you can work good with. The exact scale can be determined later.
+4. Enable Opacity of Image: Select Image and go to "Object Data Properties" (bottom right). Checkmark the Opacity Button
+
+### Modelling
+
+To place single vertices in the scene we first have to enable an Add-On under `Edit -> Preferences` called `Add Mesh: Extra Objects`.
+Then with Shift+A under the entry `Mesh` the option `Single Vert` should be available.
+Selecting `Single Vert` will place a single vertex in the origin and change to `Edit Mode`.
+A object should appear in the `Scene Collection` panel top right called `Vert`.
+
+1. Move the image so that the first vertex to set is in the origin
+2. Insert a single vertex. A new object should be created. The first vertex is placed in the Origin.
+3. Press `E` to extrude a vertex than click an endpoint to place the second vertex with an edge connecting both.
+4. Contour: By again pressing `E` you can create a path of vertices. I recommend to make a complete path along the contour of the building plan (without doors. Only walls).
+5. Walls: Once you have created a contour of edges go to `Edge Select`-Mode select everything. Press `E`and then `Z` to extrude the edges along the z-axis. Pull the walls to a arbitrary height (The exact scale is determined later).
+6. Ground Faces: Go to `Vertex Select`-Mode and select three ground Vertices you want to connect (Hold Shift). Press `F` to connect them to a Face.
+    - If Faces are getting to long: Cut Wall-Face in two by selecting in in `Face Select` Mode and then pressing Ctrl+R
+    - Enable Statistics in Drop-Down Menu "Overlays" top right. If you notice during editing that there is more than one Vertex at one point: Select both of them in `Vertex Select`-Mode. The Right-Click and `Merge Vertices - Collapse`.
+    
+
+
+
+
+
+
+
+
+
