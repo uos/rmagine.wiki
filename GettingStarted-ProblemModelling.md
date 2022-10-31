@@ -30,7 +30,7 @@ SphereSimulatorEmbreePtr construct_simulator(std::string path_to_mesh)
     // Default construct the SphereSimulatorEmbree as shared pointer
     SphereSimulatorEmbreePtr sim(new SphereSimulatorEmbree);
 
-    EmbreeMapPtr map = importEmbreeMap(path_to_mesh);
+    EmbreeMapPtr map = import_embree_map(path_to_mesh);
     sim->setMap(map);
 
     // Define sensor model
@@ -94,7 +94,7 @@ SphereSimulatorOptixPtr construct_simulator(std::string path_to_mesh)
     // Default construct the SphereSimulatorEmbree as shared pointer
     SphereSimulatorOptixPtr sim(new SphereSimulatorOptix);
 
-    OptixMapPtr map = importOptixMap(path_to_mesh);
+    OptixMapPtr map = import_optix_map(path_to_mesh);
     sim->setMap(map);
 
     // Define sensor model
@@ -171,8 +171,8 @@ int main(int argc, char** argv)
     PinholeSimulatorEmbree dcam_sim_cpu;
    
     // Load and set maps
-    OptixMapPtr map_gpu = importOptixMap(path_to_mesh);
-    EmbreeMapPtr map_cpu = importEmbreeMap(path_to_mesh);
+    OptixMapPtr map_gpu = import_optix_map(path_to_mesh);
+    EmbreeMapPtr map_cpu = import_embree_map(path_to_mesh);
     lidar_sim_gpu.setMap(map_gpu);
     dcam_sim_cpu.setMap(map_cpu);
 
