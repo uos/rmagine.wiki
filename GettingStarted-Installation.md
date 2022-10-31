@@ -24,7 +24,7 @@ user@pc:~/embree/build$ make
 user@pc:~/embree/build$ sudo make install
 ```
 
-During the `cmake`-process errors could occur. The following flags could fix it. You can edit them by calling `ccmake ..`.
+During the `cmake`-process errors could occur. The following flags could fix it. You can edit them by calling `ccmake .` in build directory.
 
 ```bash
 # The Intel Implicit SPMD Program Compiler is not necessarily needed 
