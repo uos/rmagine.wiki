@@ -24,4 +24,4 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; [Memory](Library-Memory)
 
-&nbsp;&nbsp;&nbsp;&nbsp; [Memory](Library-Maps)
+&nbsp;&nbsp;&nbsp;&nbsp; [Maps](Library-Maps)
