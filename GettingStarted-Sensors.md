@@ -28,11 +28,11 @@ Example:
 
 ```c++
 #include <rmagine/types/sensor_models.h>
-using namespace rmagine;
+namespace rm = rmagine;
 
 // ...
 
-SphericalModel model;
+rm::SphericalModel model;
 
 model.theta.min = -M_PI;
 model.theta.inc = 0.4 * M_PI / 180.0;
@@ -67,11 +67,11 @@ Example:
 
 ```c++
 #include <rmagine/types/sensor_models.h>
-using namespace rmagine;
+namespace rm = rmagine;
 
 ...
 
-PinholeModel model;
+rm::PinholeModel model;
 model.width = 200;
 model.height = 150;
 model.c[0] = 100.0;
@@ -105,11 +105,11 @@ Example:
 
 ```c++
 #include <rmagine/types/sensor_models.h>
-using namespace rmagine;
+namespace rm = rmagine;
 
 ...
 
-O1DnModel model;
+rm::O1DnModel model;
 
 model.orig.x = 0.0;
 model.orig.y = 0.0;
@@ -161,11 +161,11 @@ Example:
 
 ```c++
 #include <rmagine/types/sensor_models.h>
-using namespace rmagine;
+namespace rm = rmagine;
 
 ...
 
-OnDnModel model;
+rm::OnDnModel model;
 
 model.width = 200;
 model.height = 1;
@@ -201,21 +201,21 @@ Rmagine also provides some example models for testing. These are located in the 
 
 ```c++
 #include <rmagine/types/sensors.h>
+namespace rm = rmagine;
 
-using namespace rmagine;
 
 ...
 
 // Velodyne VLP-16 with different horizontal resoultions
-SphericalModel  velo_model_1 = vlp16_900();
-SphericalModel  velo_model_2 = vlp16_360();
+rm::SphericalModel  velo_model_1 = rm::vlp16_900();
+rm::SphericalModel  velo_model_2 = rm::vlp16_360();
 
 
 // another examples for testing:
-SphericalModel  ex_lidar    = example_spherical();
-PinholeModel    ex_pinhole  = example_pinhole();
-O1DnModel       ex_o1dn     = example_o1dn();
-OnDnModel       ex_ondn     = example_ondn();
+rm::SphericalModel  ex_lidar    = rm::example_spherical();
+rm::PinholeModel    ex_pinhole  = rm::example_pinhole();
+rm::O1DnModel       ex_o1dn     = rm::example_o1dn();
+rm::OnDnModel       ex_ondn     = rm::example_ondn();
 ```
 
 ---

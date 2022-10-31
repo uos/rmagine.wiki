@@ -23,7 +23,7 @@ namespace rm = rmagine;
 
 // loading a map
 std::string path_to_mesh = "my_mesh.ply";
-rm::EmbreeMapPtr map = rm::loadEmbreeMap(path_to_mesh);
+rm::EmbreeMapPtr map = rm::load_embree_map(path_to_mesh);
 
 // defining a model
 rm::SphericalModel velo_model = rm::vlp16_900();
@@ -62,22 +62,22 @@ sim.setModel(velo_model);
 
 
 // 100 Transformations between base and map. e.g. poses of the robot
-rm::Memory<rm::Transform, RAM> Tbm(100);
+rm::Memory<rm::Transform, rm::RAM> Tbm(100);
 
 for(size_t i=0; i < Tbm.size(); i++)
 {
-    Transform T = Transform::Identity();
+    rm::Transform T = rm::Transform::Identity();
     T.t = {2.0, 0.0, 0.0}; // position (2,0,0)
-    EulerAngles e = {0.0, 0.0, 1.0}; // orientation (0,0,1) radian - as euler angles
+    rm::EulerAngles e = {0.0, 0.0, 1.0}; // orientation (0,0,1) radian - as euler angles
     T.R.set(e); // euler internally converted to quaternion
     Tbm[i] = T; // Write Transform/Pose to Memory
 }
 
 // add your desired attributes at intersection here
 // - optimizes the code at compile time
-using ResultT = Bundle<
-    Hits<RAM>, 
-    Ranges<RAM>
+using ResultT = rm::Bundle<
+    rm::Hits<rm::RAM>, 
+    rm::Ranges<rm::RAM>
 >;
 
 // Possible Attributes (rmagine/simulation/SimulationResults.hpp):

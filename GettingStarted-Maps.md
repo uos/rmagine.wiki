@@ -10,12 +10,13 @@ Triangle Meshes can be stored in various file formats. Rmagine utilizes the [Ope
 
 ```c++
 #include <rmagine/map/EmbreeMap.hpp>
-using namespace rmagine;
+
+namespace rm = rmagine;
 
 int main(int argc, char** argv)
 {
     std::string filename = "path/to/mesh/file";
-    EmbreeMapPtr map = importEmbreeMap(filename);
+    rm::EmbreeMapPtr map = rm::import_embree_map(filename);
     return 0;
 }
 ```
@@ -24,12 +25,13 @@ int main(int argc, char** argv)
 
 ```c++
 #include <rmagine/map/OptixMap.hpp>
-using namespace rmagine;
+
+namespace rm = rmagine;
 
 int main(int argc, char** argv)
 {
     std::string filename = "path/to/mesh/file";
-    OptixMapPtr map = importOptixMap(filename);
+    rm::OptixMapPtr map = rm::import_optix_map(filename);
     return 0;
 }
 ```

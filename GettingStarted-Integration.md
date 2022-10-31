@@ -12,14 +12,14 @@ How to use and integrate Rmagine into your own project.
 #include <rmagine/map/EmbreeMap.hpp>
 #include <rmagine/simulation/SphereSimulatorEmbree.hpp>
 
-using namespace rmagine;
+namespace rm = rmagine;
 
 int main(int argc, char** argv)
 {
     std::string filename = "path/to/mesh/file";
-    EmbreeMapPtr map = importEmbreeMap(filename);
+    rm::EmbreeMapPtr map = rm::import_embree_map(filename);
 
-    SphereSimulatorEmbree sim;
+    rm::SphereSimulatorEmbree sim;
     sim.setMap(map);
 
     // go on (see workflow section)

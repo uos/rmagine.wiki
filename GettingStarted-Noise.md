@@ -24,18 +24,18 @@ Example CPU:
 
 ```cpp
 #include <rmagine/noise/GaussianNoise.hpp>
-using namespace rmagine;
+namespace rm = rmagine;
 
 // what happend before:
 // - data was simulated and stored into variable 'res'
 
 // make a copy to keep the unnoised ranges
-Memory<float, RAM> ranges = res.ranges;
+rm::Memory<float, rm::RAM> ranges = res.ranges;
 
 // Base class: Noise
 float mean = 0.0;
 float stddev = 1.0;
-NoisePtr noise = std::make_shared<GaussianNoise>(
+rm::NoisePtr noise = std::make_shared<rm::GaussianNoise>(
     mean, stddev);
 
 // apply noise
@@ -47,19 +47,19 @@ Example CUDA:
 
 ```cpp
 #include <rmagine/noise/GaussianNoiseCuda.hpp>
-using namespace rmagine;
+namespace rm = rmagine;
 
 // what happend before:
 // - data was simulated and stored into variable 'res'
 
 
 // make a copy to keep unnoised ranges
-Memory<float, VRAM_CUDA> ranges = res.ranges;
+rm::Memory<float, rm::VRAM_CUDA> ranges = res.ranges;
 
 // Base class: NoiseCuda
 float mean = 0.0;
 float stddev = 1.0;
-NoiseCudaPtr noise = std::make_shared<GaussianNoiseCuda>(
+rm::NoiseCudaPtr noise = std::make_shared<rm::GaussianNoiseCuda>(
     mean, stddev);
 
 // apply noise
@@ -84,19 +84,19 @@ Example CPU:
 
 ```cpp
 #include <rmagine/noise/RelGaussianNoise.hpp>
-using namespace rmagine;
+namespace rm = rmagine;
 
 // what happend before:
 // - data was simulated and stored into variable 'res'
 
 // make a copy to keep the unnoised ranges
-Memory<float, RAM> ranges = res.ranges;
+rm::Memory<float, rm::RAM> ranges = res.ranges;
 
 // Base class: Noise
 float mean = 0.0;
 float stddev = 0.2;
 float range_exp = 1.1;
-NoisePtr noise = std::make_shared<RelGaussianNoise>(
+rm::NoisePtr noise = std::make_shared<rm::RelGaussianNoise>(
     mean, stddev, range_exp);
 
 // apply noise
@@ -108,20 +108,20 @@ Example CUDA:
 
 ```cpp
 #include <rmagine/noise/RelGaussianNoiseCuda.hpp>
-using namespace rmagine;
+namespace rm = rmagine;
 
 // what happend before:
 // - data was simulated and stored into variable 'res'
 
 
 // make a copy to keep unnoised ranges
-Memory<float, VRAM_CUDA> ranges = res.ranges;
+rm::Memory<float, rm::VRAM_CUDA> ranges = res.ranges;
 
 // Base class: NoiseCuda
 float mean = 0.0;
 float stddev = 0.2;
 float range_exp = 1.1;
-NoiseCudaPtr noise = std::make_shared<RelGaussianNoiseCuda>(
+rm::NoiseCudaPtr noise = std::make_shared<rm::RelGaussianNoiseCuda>(
     mean, stddev, range_exp);
 
 // apply noise
@@ -149,18 +149,18 @@ Example CPU:
 
 ```cpp
 #include <rmagine/noise/UniformDustNoise.hpp>
-using namespace rmagine;
+namespace rm = rmagine;
 
 // what happend before:
 // - data was simulated and stored into variable 'res'
 
 // make a copy to keep the unnoised ranges
-Memory<float, RAM> ranges = res.ranges;
+rm::Memory<float, rm::RAM> ranges = res.ranges;
 
 // Base class: Noise
 float hit_prob = 0.0;
 float ret_prob = 1.0;
-NoisePtr noise = std::make_shared<UniformDustNoise>(
+rm::NoisePtr noise = std::make_shared<rm::UniformDustNoise>(
     hit_prob, ret_prob);
 
 // apply noise
@@ -172,19 +172,19 @@ Example CUDA:
 
 ```cpp
 #include <rmagine/noise/UniformDustNoiseCuda.hpp>
-using namespace rmagine;
+namespace rm = rmagine;
 
 // what happend before:
 // - data was simulated and stored into variable 'res'
 
 
 // make a copy to keep unnoised ranges
-Memory<float, VRAM_CUDA> ranges = res.ranges;
+rm::Memory<float, rm::VRAM_CUDA> ranges = res.ranges;
 
 // Base class: NoiseCuda
 float hit_prob = 0.0;
 float ret_prob = 1.0;
-NoiseCudaPtr noise = std::make_shared<UniformDustNoiseCuda>(
+rm::NoiseCudaPtr noise = std::make_shared<rm::UniformDustNoiseCuda>(
     hit_prob, ret_prob);
 
 // apply noise
