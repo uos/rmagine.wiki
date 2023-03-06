@@ -14,7 +14,7 @@ user@pc:~$ sudo apt install libassimp-dev
 
 ### Embree Backbone
 
-Clone latest Embree version from github. 
+Clone latest Embree **3** version from github. 
 
 ```bash
 user@pc:~/embree$ mkdir build
@@ -64,7 +64,7 @@ user@pc:~/rmagine/build$ sudo make install
 The path to OptiX-Headers should be specified with the CMake-Variable `OptiX_INCLUDE_DIR`. This can be done using ccmake, for example.
 
 ## Check Installation
-You can check if everything went wrong by running the benchmark that was build besides the library:
+You can check if everything went fine by running the benchmark that was build besides the library:
 
 ```bash
 user@pc:~$ rmagine_benchmark rmagine/dat/sphere.ply cpu
