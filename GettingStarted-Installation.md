@@ -38,18 +38,21 @@ EMBREE_TUTORIALS=OFF
 ### OptiX Backbone
 
 Rmagine supports NVIDIA OptiX versions of 7.2 or newer.
-The OptiX-Library is installed via the GPU driver. The OptiX-Headers can be downloaded [here](https://developer.nvidia.com/designworks/optix/download).
-The Headers require a specific GPU driver fitting CUDA version installed on you system:
+The OptiX-Library is installed via the GPU driver.
+The OptiX-Headers can be downloaded [here](https://developer.nvidia.com/designworks/optix/download).
+The Headers require a specific GPU driver and CUDA version to be installed on your system:
 
-| OptiX Version | Minumum Driver Version |
+| OptiX Version | Minimum Driver Version |
 |---------------|------------------------|
 |     7.2       |  456.71                |
 |     7.3       |  465.84                |
 |     7.4       |  495.89                |
-|     7.5       |  495.89  (untested)    |
+|     7.5       |  495.89 (untested)     |
+|     7.6       |  520.00 (untested)     |
+|     7.7       |  530.41                |
 
 
-## Install Rmagine
+## Compilation
 
 Download the Rmagine repository. 
 
@@ -58,13 +61,42 @@ user@pc:~/rmagine$ mkdir build
 user@pc:~/rmagine$ cd build
 user@pc:~/rmagine/build$ cmake ..
 user@pc:~/rmagine/build$ make
-user@pc:~/rmagine/build$ sudo make install
 ```
 
 The path to OptiX-Headers should be specified with the CMake-Variable `OptiX_INCLUDE_DIR`. This can be done using ccmake, for example.
 
-## Check Installation
-You can check if everything went fine by running the benchmark that was build besides the library:
+
+### Optional: Check Compilation 
+
+You can check if everything went wrong by running the benchmark that was build besides the library:
+
+```bash
+user@pc:~/rmagine/build$ ./bin/rmagine_benchmark ../dat/sphere.ply cpu
+...
+[ 100% - velos/s: 6261.9, mean: 6244.84] 
+Result: 6244.84 velos/s
+```
+
+or if the OptiX support was successfully build:
+
+```bash
+user@pc:~/rmagine/build$ ./bin/rmagine_benchmark ../dat/sphere.ply gpu
+...
+[ 100% - velos/s: 383094, mean: 383457, rays/s: 5.52178e+09] 
+Result: 383457 velos/s
+```
+
+## Installation
+
+After compilation do
+
+```bash
+user@pc:~/rmagine/build$ sudo make install
+```
+
+### Optional: Check Installation
+
+You can check if everything went wrong by running the benchmark that was build besides the library:
 
 ```bash
 user@pc:~$ rmagine_benchmark rmagine/dat/sphere.ply cpu
@@ -87,6 +119,7 @@ Result: 383457 velos/s
 ```bash
 user@pc:~/rmagine/build$ sudo make uninstall
 ```
+
 
 ---
 > [<< Rmagine](GettingStarted-Rmagine) | [Home](Home) | [Integration >>](GettingStarted-Integration)
