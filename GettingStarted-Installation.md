@@ -17,10 +17,10 @@ user@pc:~$ sudo apt install libassimp-dev
 Clone latest Embree **3** version from github. 
 
 ```bash
-user@pc:~/embree$ mkdir build
-user@pc:~/embree$ cd build
+user@pc:~$ git clone https://github.com/embree/embree.git
+user@pc:~/embree$ mkdir -p embree/build && cd embree/build && git checkout v3.13.5
 user@pc:~/embree/build$ cmake -DCMAKE_BUILD_TYPE=Release ..
-user@pc:~/embree/build$ make
+user@pc:~/embree/build$ make -j`nproc`
 user@pc:~/embree/build$ sudo make install
 ```
 
@@ -33,6 +33,11 @@ EMBREE_ISPC_SUPPORT=OFF
 EMBREE_TASKING_SYSTEM=INTERNAL 
 # Tutials are not needed for library compilation
 EMBREE_TUTORIALS=OFF
+```
+
+Or you can pass the arguments directly to cmake for the minimal build
+```bash
+cmake -DCMAKE_BUILD_TYPE=Release -DEMBREE_ISPC_SUPPORT=OFF -DEMBREE_TASKING_SYSTEM=INTERNAL -DEMBREE_TUTORIALS=OFF ..
 ```
 
 ### OptiX Backbone
