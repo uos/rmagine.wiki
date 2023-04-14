@@ -14,11 +14,11 @@ user@pc:~$ sudo apt install libassimp-dev
 
 ### Embree Backbone
 
-Clone latest Embree **3** version from github. 
+Clone latest Embree **3** version from github.
 
 ```bash
-user@pc:~$ git clone https://github.com/embree/embree.git
-user@pc:~/embree$ mkdir -p embree/build && cd embree/build && git checkout v3.13.5
+user@pc:~$ git clone https://github.com/embree/embree.git --branch v3.13.5
+user@pc:~$ mkdir embree/build && cd embree/build
 user@pc:~/embree/build$ cmake -DCMAKE_BUILD_TYPE=Release ..
 user@pc:~/embree/build$ make -j`nproc`
 user@pc:~/embree/build$ sudo make install
