@@ -19,7 +19,7 @@ user@pc:~$ sudo apt install libassimp-dev
 
 ![rmagine_backends](dat/img/rmagine_backends.png)
 
-Rmagine provides an interface to integrate ray tracing libraries, we call backbone. All of these backbones are optional. So far we integrated Intel Embree and NVIDIA OptiX.
+Rmagine provides an interface to integrate ray tracing libraries, we call backbones. All of these backbones are optional. So far we integrated Intel Embree and NVIDIA OptiX.
 
 ### Embree Backbone (optional)
 
