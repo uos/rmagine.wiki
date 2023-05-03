@@ -22,7 +22,7 @@ Mainly designed for robotic applications:
 In addition to the wiki, the following papers wrap up the library conceptually:
 
 ### "Rmagine: 3D Range Sensor Simulation in Polygonal Maps via Ray Tracing for Embedded Hardware on Mobile Robots"
-- Accepted to: ICRA 2023
+- State: Accepted to ICRA 2023 - Citation is updated soon
 - Preprint: https://arxiv.org/abs/2209.13397
 
 
