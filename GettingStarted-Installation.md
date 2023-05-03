@@ -7,14 +7,37 @@ The following instructions are tested on an Ubuntu 20.04 operating system.
 
 ## Dependencies
 
-Assimp (Open Assets Importer Library)
+### Assimp (Open Assets Importer Library)
+
+For loading commonly used mesh/scene formats.
+
 ```bash
 user@pc:~$ sudo apt install libassimp-dev
 ```
 
-### Embree Backbone
+## Backbones
 
-Clone latest Embree **3** version from github.
+![rmagine_backends](dat/img/rmagine_backends.png)
+
+Rmagine provides an interface to integrate ray tracing libraries, we call backbone. All of these backbones are optional. So far we integrated Intel Embree and NVIDIA OptiX.
+
+### Embree Backbone (optional)
+
+We support Embree in its latest version (test v4.0.1):
+
+```bash
+user@pc:~$ git clone https://github.com/embree/embree.git
+user@pc:~$ mkdir embree/build && cd embree/build
+user@pc:~/embree/build$ cmake -DCMAKE_BUILD_TYPE=Release ..
+user@pc:~/embree/build$ make -j`nproc`
+user@pc:~/embree/build$ sudo make install
+```
+
+For older Embree versions we refer to [this](Supplementary-Embree).
+
+#### Embree Version 3 (optional - instead of Version 4)
+
+Follow the following steps if you want Rmagine to work with Embree 3:
 
 ```bash
 user@pc:~$ git clone https://github.com/embree/embree.git --branch v3.13.5
