@@ -39,7 +39,7 @@ sudo dpkg -i rmagine-optix_2.2.0_amd64.deb
 To uninstall everything related to rmagine, call:
 
 ```console
-sudo apt-get remote rmagine-core
+sudo apt-get remove rmagine-core
 ```
 
 # Installation (From Source)
