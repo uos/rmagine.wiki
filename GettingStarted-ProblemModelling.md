@@ -28,7 +28,7 @@ using namespace rmagine;
 SphereSimulatorEmbreePtr construct_simulator(std::string path_to_mesh)
 {
     // Default construct the SphereSimulatorEmbree as shared pointer
-    SphereSimulatorEmbreePtr sim(new SphereSimulatorEmbree);
+    SphereSimulatorEmbreePtr sim = std::make_shared<SphereSimulatorEmbree>();
 
     EmbreeMapPtr map = import_embree_map(path_to_mesh);
     sim->setMap(map);
@@ -92,7 +92,7 @@ using namespace rmagine;
 SphereSimulatorOptixPtr construct_simulator(std::string path_to_mesh)
 {
     // Default construct the SphereSimulatorEmbree as shared pointer
-    SphereSimulatorOptixPtr sim(new SphereSimulatorOptix);
+    SphereSimulatorOptixPtr sim = std::make_shared<SphereSimulatorOptix>();
 
     OptixMapPtr map = import_optix_map(path_to_mesh);
     sim->setMap(map);

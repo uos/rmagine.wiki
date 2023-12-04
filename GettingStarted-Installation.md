@@ -1,47 +1,6 @@
 > [<< Rmagine](GettingStarted-Rmagine) | [Home](Home) | [Integration >>](GettingStarted-Integration)
 ---
 
-# Installation (Debian Package)
-
-
-## Dependencies
-
-```console
-$ sudo apt install libassimp-dev libeigen3-dev
-```
-
-## Install
-Download latest Rmagine debian packages from Github releases page (v2.2.0). Install the core by calling
-
-```console
-sudo dpkg -i rmagine-core_2.2.0_amd64.deb
-```
-
-### Embree Backbone  
-
-We support Embree in its latest version (test v4.0.1, v4.2.0). Make sure you have Embree installed on your system.
-
-```
-sudo dpkg -i rmagine-embree_2.2.0_amd64.deb
-```
-
-### OptiX Backbone
-
-Make sure you have a current NVIDIA driver installed, then install rmagine-cuda and rmagine-optix by:
-
-```
-sudo dpkg -i rmagine-cuda_2.2.0_amd64.deb
-sudo dpkg -i rmagine-optix_2.2.0_amd64.deb
-```
-
-## Uninstall
-
-To uninstall everything related to rmagine, call:
-
-```console
-sudo apt-get remove rmagine-core
-```
-
 # Installation (From Source)
 
 The following instructions are tested on an Ubuntu 20.04 operating system.
@@ -169,6 +128,49 @@ Result: 383457 velos/s
 ```bash
 user@pc:~/rmagine/build$ sudo make uninstall
 ```
+
+# Installation (Debian Package) - Experimental
+
+We are working on creating debian packages for easier installations.
+
+## Dependencies
+
+```console
+$ sudo apt install libassimp-dev libeigen3-dev
+```
+
+## Install
+Download latest Rmagine debian packages from Github releases page (v2.2.1). Install the core by calling
+
+```console
+sudo dpkg -i rmagine-core_2.2.1_amd64.deb
+```
+
+### Embree Backbone  
+
+We support Embree in its latest version (tested: v4.0.1 - v4.3.0). Make sure you have Embree installed on your system.
+
+```
+sudo dpkg -i rmagine-embree_2.2.1_amd64.deb
+```
+
+### OptiX Backbone
+
+Make sure you have a current NVIDIA driver installed, then install rmagine-cuda and rmagine-optix by:
+
+```
+sudo dpkg -i rmagine-cuda_2.2.1_amd64.deb
+sudo dpkg -i rmagine-optix_2.2.1_amd64.deb
+```
+
+## Uninstall
+
+To uninstall everything related to rmagine, call:
+
+```console
+sudo apt-get remove rmagine-core
+```
+
 
 
 ---
