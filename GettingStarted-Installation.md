@@ -65,6 +65,15 @@ user@pc:~/rmagine/build$ make
 
 The path to OptiX-Headers should be specified with the CMake-Variable `OptiX_INCLUDE_DIR`. This can be done using ccmake, for example.
 
+### Bash Variable (Alternative)
+
+Alternatively, cmake checks for the environment variable `OPTIX_INCLUDE_DIR` to exist. After downloading the OptiX-SDK you can add the following command to your `.bashrc`:
+
+```bash
+export OPTIX_INCLUDE_DIR=~/.../NVIDIA-OptiX-SDK-7.4.0-linux64-x86_64/include
+```
+
+After adding this path, the project should compile without changing the cmake flags.
 
 ### Optional: Check Compilation 
 
