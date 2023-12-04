@@ -80,7 +80,7 @@ After adding this path, the project should compile without changing the cmake fl
 You can check if everything went wrong by running the benchmark that was build besides the library:
 
 ```bash
-user@pc:~/rmagine/build$ ./bin/rmagine_benchmark ../dat/sphere.ply cpu
+user@pc:~/rmagine/build$ ./bin/rmagine_benchmark_cpu ../dat/sphere.ply
 ...
 [ 100% - velos/s: 6261.9, mean: 6244.84] 
 Result: 6244.84 velos/s
@@ -89,7 +89,7 @@ Result: 6244.84 velos/s
 or if the OptiX support was successfully build:
 
 ```bash
-user@pc:~/rmagine/build$ ./bin/rmagine_benchmark ../dat/sphere.ply gpu
+user@pc:~/rmagine/build$ ./bin/rmagine_benchmark_gpu ../dat/sphere.ply
 ...
 [ 100% - velos/s: 383094, mean: 383457, rays/s: 5.52178e+09] 
 Result: 383457 velos/s
@@ -108,7 +108,7 @@ user@pc:~/rmagine/build$ sudo make install
 You can check if everything went wrong by running the benchmark that was build besides the library:
 
 ```bash
-user@pc:~$ rmagine_benchmark rmagine/dat/sphere.ply cpu
+user@pc:~$ rmagine_benchmark_cpu rmagine/dat/sphere.ply
 ...
 [ 100% - velos/s: 6261.9, mean: 6244.84] 
 Result: 6244.84 velos/s
@@ -117,7 +117,7 @@ Result: 6244.84 velos/s
 or if the OptiX support was successfully build:
 
 ```bash
-user@pc:~$ rmagine_benchmark rmagine/dat/sphere.ply gpu
+user@pc:~$ rmagine_benchmark_gpu rmagine/dat/sphere.ply
 ...
 [ 100% - velos/s: 383094, mean: 383457, rays/s: 5.52178e+09] 
 Result: 383457 velos/s
@@ -140,10 +140,10 @@ $ sudo apt install libassimp-dev libeigen3-dev
 ```
 
 ## Install
-Download latest Rmagine debian packages from Github releases page (v2.2.1). Install the core by calling
+Download latest Rmagine debian packages from Github releases page (v2.2.2). Install the core by calling
 
 ```console
-sudo dpkg -i rmagine-core_2.2.1_amd64.deb
+sudo apt install ./rmagine-core_2.2.2_amd64.deb
 ```
 
 ### Embree Backbone  
@@ -151,7 +151,7 @@ sudo dpkg -i rmagine-core_2.2.1_amd64.deb
 We support Embree in its latest version (tested: v4.0.1 - v4.3.0). Make sure you have Embree installed on your system.
 
 ```
-sudo dpkg -i rmagine-embree_2.2.1_amd64.deb
+sudo apt install ./rmagine-embree_2.2.2_amd64.deb
 ```
 
 ### OptiX Backbone
@@ -159,8 +159,8 @@ sudo dpkg -i rmagine-embree_2.2.1_amd64.deb
 Make sure you have a current NVIDIA driver installed, then install rmagine-cuda and rmagine-optix by:
 
 ```
-sudo dpkg -i rmagine-cuda_2.2.1_amd64.deb
-sudo dpkg -i rmagine-optix_2.2.1_amd64.deb
+sudo apt install ./rmagine-cuda_2.2.2_amd64.deb
+sudo apt install ./rmagine-optix_2.2.2_amd64.deb
 ```
 
 ## Uninstall
@@ -170,7 +170,6 @@ To uninstall everything related to rmagine, call:
 ```console
 sudo apt-get remove rmagine-core
 ```
-
 
 
 ---
