@@ -150,7 +150,7 @@ sudo apt install ./rmagine-core_2.2.2_amd64.deb
 
 We support Embree in its latest version (tested: v4.0.1 - v4.3.0). Make sure you have Embree installed on your system.
 
-```
+```console
 sudo apt install ./rmagine-embree_2.2.2_amd64.deb
 ```
 
@@ -158,7 +158,7 @@ sudo apt install ./rmagine-embree_2.2.2_amd64.deb
 
 Make sure you have a current NVIDIA driver installed, then install rmagine-cuda and rmagine-optix by:
 
-```
+```console
 sudo apt install ./rmagine-cuda_2.2.2_amd64.deb
 sudo apt install ./rmagine-optix_2.2.2_amd64.deb
 ```
