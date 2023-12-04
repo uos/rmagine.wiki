@@ -2,7 +2,8 @@
 
 ---
 
-# Rmagine - Fast Depth-Sensor simulation in 3D environments
+# Rmagine
+## 3D Range Sensor Simulation in Polygonal Maps via Ray Tracing for Embedded Hardware on Mobile Robots
 
 Library for fast sensor data simulation in large 3D environments.
 
@@ -20,8 +21,8 @@ Mainly designed for robotic applications:
 
 In addition to the wiki, the following papers wrap up the library conceptually:
 
-### "Rmagine: 3D Range Sensor Simulation in Polygonal Maps via Raytracing for Embedded Hardware on Mobile Robots"
-- Submitted to: ICRA 2023
+### "Rmagine: 3D Range Sensor Simulation in Polygonal Maps via Ray Tracing for Embedded Hardware on Mobile Robots"
+- State: Accepted to ICRA 2023 - Citation is updated soon
 - Preprint: https://arxiv.org/abs/2209.13397
 
 
