@@ -25,4 +25,4 @@ This library called Rmagine allows a robot to simulate sensor data for arbitrary
 **Extra**
 - [Tools](Extra-Tools)
 - [Data](Extra-Data)
-
+- [News](Extra-News)
