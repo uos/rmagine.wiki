@@ -28,18 +28,31 @@ int main(int argc, char** argv)
 
     return 0;
 }
-
 ```
 
 ### CMake
 
-Add to your CMakeFile:
+Add to your CMakeLists.txt:
 
 ```cmake
-find_package(rmagine COMPONENTS core embree)
+add_compile_options(-std=c++17)
+set(CMAKE_CXX_STANDARD 17)
 
-add_executable(my_rmagine_app src/my_rmagine_app.cpp)
+# find components of a specific rmagine version
+# '2.2.1...' will get the newest rmagine which 
+# is greater than 2.2.1
+find_package(rmagine 2.2.1... 
+  COMPONENTS
+    core 
+    embree
+)
+
+add_executable(my_rmagine_app 
+    src/my_rmagine_app.cpp)
+
+# link against rmagine targets
 target_link_libraries(my_rmagine_app
+    rmagine::core
     rmagine::embree
 )
 ```
@@ -74,10 +87,26 @@ int main(int argc, char** argv)
 Add to your CMakeFile:
 
 ```cmake
-find_package(rmagine COMPONENTS core cuda optix)
+add_compile_options(-std=c++17)
+set(CMAKE_CXX_STANDARD 17)
 
-add_executable(my_rmagine_app src/my_rmagine_app.cpp)
+# find components of a specific rmagine version
+# '2.2.1...' will get the newest rmagine which 
+# is greater than 2.2.1
+find_package(rmagine 2.2.1... 
+  COMPONENTS
+    core 
+    cuda
+    optix
+)
+
+add_executable(my_rmagine_app 
+    src/my_rmagine_app.cpp)
+
+# link against rmagine targets
 target_link_libraries(my_rmagine_app
+    rmagine::core
+    rmagine::cuda
     rmagine::optix
 )
 ```
